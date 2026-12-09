@@ -1,0 +1,35 @@
+{
+  "name": "magpie-qwenwork-connect",
+  "version": "2.0.0",
+  "description": "magpie/OpenCode provider plugin: QwenWork (千问办公) CN & Global subscription models via official device-flow/PAT login and T1→T2 MaaS direct connect. Ported from AlaIchhe/dsh-qwenwork-connect v2.0.0.",
+  "type": "module",
+  "main": "./index.ts",
+  "files": [
+    "index.ts",
+    "lib.ts",
+    "src/",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-auth",
+    "magpie-plugin",
+    "qwenwork",
+    "qwenwork-intl",
+    "qwenwork-global",
+    "qwen"
+  ],
+  "license": "MIT",
+  "magpie": {
+    "name": "千问办公 QwenWork",
+    "summary": {
+      "en": "QwenWork CN & Global subscription models for magpie/OpenCode: official device-flow/PAT login, T1→T2 MaaS direct connect, live model catalog and credit usage.",
+      "zh": "把千问办公（QwenWork）国内版与国际版的订阅模型接入 magpie/OpenCode：官方设备码/PAT 登录，T1→T2 MaaS 直连，动态模型目录与积分用量。"
+    },
+    "maxConcurrency": 4,
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2IiBmaWxsPSJub25lIj4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJxdy1yaW5nLWdyYWQiIHgxPSI3IiB5MT0iNiIgeDI9IjI5IiB5Mj0iMzAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4NCiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0RjZFRjciIC8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM3QjUyRUMiIC8+DQogICAgPC9saW5lYXJHcmFkaWVudD4NCiAgICA8bWFzayBpZD0icXctY3V0b3V0Ij4NCiAgICAgIDxyZWN0IHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgZmlsbD0iI0ZGRkZGRiIgLz4NCiAgICAgIDxjaXJjbGUgY3g9IjE3LjUiIGN5PSIxNy41IiByPSI1LjUiIGZpbGw9IiMwMDAwMDAiIC8+DQogICAgPC9tYXNrPg0KICA8L2RlZnM+DQogIDxjaXJjbGUgY3g9IjE3LjUiIGN5PSIxNy41IiByPSIxMC41IiBmaWxsPSJ1cmwoI3F3LXJpbmctZ3JhZCkiIG1hc2s9InVybCgjcXctY3V0b3V0KSIgLz4NCiAgPHBhdGggZD0iTTIyLjIgMjIuMkwyNy44IDI3LjgiIHN0cm9rZT0iIzdCNTJFQyIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4NCiAgPGNpcmNsZSBjeD0iMjYuNSIgY3k9IjkuNSIgcj0iMi4yIiBmaWxsPSIjNEY2RUY3IiAvPg0KPC9zdmc+DQo="
+  }
+}
