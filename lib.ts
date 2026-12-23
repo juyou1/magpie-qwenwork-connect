@@ -197,13 +197,20 @@ export function overviewToUsage(ov: AccountOverview): Record<string, unknown> {
     if (q.nextResetAt !== null) w.resetsAt = q.nextResetAt;
     windows.push(w);
   }
-  const walletWindows: ReadonlyArray<readonly [string, number | null]> = [
-    ['每日积分', ov.wallets.dailyBalance],
+  // 每日积分 renews every day, so it is the one wallet window routing counts:
+  // magpie reads a wallet by its balance and takes a wallet with nothing left
+  // as used up, so an empty 每月积分 would hold the whole account at 100% used
+  // and routing would never pick it. 每月积分 (spent once a month, often empty)
+  // and 长期积分 (stock, not a daily budget) stay beside it for display only.
+  if (ov.wallets.dailyBalance !== null) {
+    windows.push({ name: '每日积分', span: 24 * 3600, balance: ov.wallets.dailyBalance });
+  }
+  const asideWindows: ReadonlyArray<readonly [string, number | null]> = [
     ['每月积分', ov.wallets.monthlyBalance],
     ['长期积分', ov.wallets.longtermBalance],
   ];
-  for (const [name, balance] of walletWindows) {
-    if (balance !== null) windows.push({ name, balance });
+  for (const [name, balance] of asideWindows) {
+    if (balance !== null) windows.push({ name, balance, aside: true });
   }
   const user = ov.user.name ?? ov.user.username ?? ov.user.email;
   return {

@@ -148,6 +148,23 @@ test('overviewToUsage maps quota and wallets', () => {
   expect(usage.user).toBe('张三');
   expect(usage.until).toBe('2027-01-01T00:00:00Z');
   expect(usage.windows[0]).toMatchObject({ name: '订阅积分', used: 70, limit: 1000 });
-  expect(usage.windows[1]).toEqual({ name: '每日积分', balance: 50 });
-  expect(usage.windows[2]).toEqual({ name: '长期积分', balance: 200 });
+  expect(usage.windows[1]).toEqual({ name: '每日积分', span: 86_400, balance: 50 });
+  expect(usage.windows[2]).toEqual({ name: '长期积分', balance: 200, aside: true });
+});
+
+test('overviewToUsage keeps an empty wallet window off routing', () => {
+  // magpie reads a wallet by its balance and takes one with nothing left as
+  // used up, so an empty 每月积分 left to routing would hold the whole account
+  // at 100% used and no route would pick it.
+  const usage = overviewToUsage({
+    user: { id: 'u', name: null, username: null, email: null, isBiz: false, organizationId: null, organizationName: null, teamId: null },
+    plan: { pid: null, name: null, isPersonalVersion: true, nextDueDate: null },
+    quota: { remaining: 700, total: null, used: null, usedPercentage: null, nextResetAt: null },
+    wallets: { dailyBalance: 200, monthlyBalance: 0, longtermBalance: 500 },
+  });
+  expect(usage.windows).toEqual([
+    { name: '每日积分', span: 86_400, balance: 200 },
+    { name: '每月积分', balance: 0, aside: true },
+    { name: '长期积分', balance: 500, aside: true },
+  ]);
 });
